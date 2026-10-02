@@ -60,15 +60,15 @@ const events = [
   //   imageLink:
   //     "",
   // },
-  {
-    name: "Phoenix & Griffin Games presents the 2026 Syracuse Open sponsored by The Pizza Cutters",
-    link: "https://www.discgolfscene.com/tournament/The_Syracuse_Open_2026",
-    desc: "Filming all three rounds of MPO.",
-    date: "September 12-13, 2026",
-    location: "New York",
-    imageLink:
-      "https://m.discgolfscene.com/logos/tournaments/111542/The_Syracuse_Open_20261786022625.jpg",
-  },
+  // {
+  //   name: "Phoenix & Griffin Games presents the 2026 Syracuse Open sponsored by The Pizza Cutters",
+  //   link: "https://www.discgolfscene.com/tournament/The_Syracuse_Open_2026",
+  //   desc: "Filming all three rounds of MPO.",
+  //   date: "September 12-13, 2026",
+  //   location: "New York",
+  //   imageLink:
+  //     "https://m.discgolfscene.com/logos/tournaments/111542/The_Syracuse_Open_20261786022625.jpg",
+  // },
   {
     name: "Nantucket Open",
     link: "https://www.discgolfscene.com/tournament/2026_Nantucket_Disc_Golf_Open_Pro_Day_Presented_by_GMT_and_Nantucket_Disc_Golf_Club",
@@ -79,22 +79,22 @@ const events = [
       "https://m.discgolfscene.com/logos/clubs/2426/nantucket-disc-golf-d5c828e5551e.jpg",
   },
   {
-    name: "Nantucket Open AM Day",
-    link: "https://www.discgolfscene.com/tournament/2026_Nantucket_Disc_Golf_Open_AM_Day_Presented_by_GMT_First_Available_Print_Disc_Golf_978",
-    desc: "Amateur day on Nantucket.",
-    date: "October 3, 2026",
-    location: "Massachusetts",
-    imageLink:
-      "https://m.discgolfscene.com/logos/clubs/2426/nantucket-disc-golf-d5c828e5551e.jpg",
-  },
-  {
     name: "Massachusetts Grand Prix Presented by Abreu Karol",
     link: "https://www.discgolfscene.com/tournament/2026_Massachusetts_Grand_Prix_Presented_by_Abreu_Karol",
-    desc: "Filming FPO Round 1 and MPO Round 2.",
+    desc: "Filming MPO Round 2.",
     date: "October 18-19, 2026",
     location: "Massachusetts",
     imageLink:
       "/sched.png",
+  },
+  {
+    name: "35th Annual Augusta Classic Sponsored by Kastaplast",
+    link: "https://www.discgolfscene.com/tournament/2026_Augusta_Classic",
+    desc: "Filming MPO Rounds 1-3.",
+    date: "October 23 - 25",
+    location: "Georgia + South Carolina",
+    imageLink:
+      "https://m.discgolfscene.com/logos/tournaments/109624/2026_Augusta_Classic1771866540.jpg",
   },
   {
     name: "Hub City Halloween Open",
