@@ -69,42 +69,51 @@ const events = [
   //   imageLink:
   //     "https://m.discgolfscene.com/logos/tournaments/111542/The_Syracuse_Open_20261786022625.jpg",
   // },
+  // {
+  //   name: "Nantucket Open",
+  //   link: "https://www.discgolfscene.com/tournament/2026_Nantucket_Disc_Golf_Open_Pro_Day_Presented_by_GMT_and_Nantucket_Disc_Golf_Club",
+  //   desc: "Filming FPO Round 1 and MPO Round 2.",
+  //   date: "October 3, 2026",
+  //   location: "Massachusetts",
+  //   imageLink:
+  //     "https://m.discgolfscene.com/logos/clubs/2426/nantucket-disc-golf-d5c828e5551e.jpg",
+  // },
+  // {
+  //   name: "Massachusetts Grand Prix Presented by Abreu Karol",
+  //   link: "https://www.discgolfscene.com/tournament/2026_Massachusetts_Grand_Prix_Presented_by_Abreu_Karol",
+  //   desc: "Filming MPO Round 2.",
+  //   date: "October 18-19, 2026",
+  //   location: "Massachusetts",
+  //   imageLink:
+  //     "/sched.png",
+  // },
+  // {
+  //   name: "35th Annual Augusta Classic Sponsored by Kastaplast",
+  //   link: "https://www.discgolfscene.com/tournament/2026_Augusta_Classic",
+  //   desc: "Filming MPO Rounds 1-3.",
+  //   date: "October 23 - 25",
+  //   location: "Georgia + South Carolina",
+  //   imageLink:
+  //     "https://m.discgolfscene.com/logos/tournaments/109624/2026_Augusta_Classic1771866540.jpg",
+  // },
+  // {
+  //   name: "Hub City Halloween Open",
+  //   link: "https://www.discgolfscene.com/tournament/The_Hub_City_Halloween_Open_presented_by_Great_Courses_of_South_Carolina_2026",
+  //   desc: "Filming Mixed Dubs Skins + MPO Rounds 1-3.",
+  //   date: "October 30 - November 1, 2026",
+  //   location: "South Carolina",
+  //   imageLink:
+  //     "https://m.discgolfscene.com/logos/tournaments/43998/Hub_City_Halloween_Open_20221658251829.jpg",
+  // },
   {
-    name: "Nantucket Open",
-    link: "https://www.discgolfscene.com/tournament/2026_Nantucket_Disc_Golf_Open_Pro_Day_Presented_by_GMT_and_Nantucket_Disc_Golf_Club",
-    desc: "Filming FPO Round 1 and MPO Round 2.",
-    date: "October 3, 2026",
-    location: "Massachusetts",
+    name: "2027 Charlotte Roar - Presented by MVP Disc Sports and GMT, Powered by Infinite Discs",
+    link: "https://www.discgolfscene.com/tournament/2026_Charlotte_Roar_Presented_by_MVP_Discs_and_GMT_Powered_by_Infinite_Discs_2027",
+    desc: "Filming Putting + Distance Contest, MPO Rounds 1-3, FPO Final Round.",
+    date: "January 2-3, 2027",
+    location: "North Carolina",
     imageLink:
-      "https://m.discgolfscene.com/logos/clubs/2426/nantucket-disc-golf-d5c828e5551e.jpg",
-  },
-  {
-    name: "Massachusetts Grand Prix Presented by Abreu Karol",
-    link: "https://www.discgolfscene.com/tournament/2026_Massachusetts_Grand_Prix_Presented_by_Abreu_Karol",
-    desc: "Filming MPO Round 2.",
-    date: "October 18-19, 2026",
-    location: "Massachusetts",
-    imageLink:
-      "/sched.png",
-  },
-  {
-    name: "35th Annual Augusta Classic Sponsored by Kastaplast",
-    link: "https://www.discgolfscene.com/tournament/2026_Augusta_Classic",
-    desc: "Filming MPO Rounds 1-3.",
-    date: "October 23 - 25",
-    location: "Georgia + South Carolina",
-    imageLink:
-      "https://m.discgolfscene.com/logos/tournaments/109624/2026_Augusta_Classic1771866540.jpg",
-  },
-  {
-    name: "Hub City Halloween Open",
-    link: "https://www.discgolfscene.com/tournament/The_Hub_City_Halloween_Open_presented_by_Great_Courses_of_South_Carolina_2026",
-    desc: "Filming Mixed Dubs Skins + MPO Rounds 1-3.",
-    date: "October 30 - November 1, 2026",
-    location: "South Carolina",
-    imageLink:
-      "https://m.discgolfscene.com/logos/tournaments/43998/Hub_City_Halloween_Open_20221658251829.jpg",
-  },
+      "/cltr.png"
+  }
 ];
 
 export default events;
