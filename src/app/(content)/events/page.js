@@ -56,7 +56,7 @@ export default function Events() {
       <section id="more-events" className={styles.gridSection}>
         <div className={styles.gridHeader}>
           <div>
-            <p className="section-label">2026 Lineup</p>
+            <p className="section-label">2027 Lineup</p>
             <h2 className="section-title">More Stops On The Schedule</h2>
           </div>
         </div>
