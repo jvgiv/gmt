@@ -96,15 +96,15 @@ const events = [
   //   imageLink:
   //     "https://m.discgolfscene.com/logos/tournaments/109624/2026_Augusta_Classic1771866540.jpg",
   // },
-  {
-    name: "Hub City Halloween Open",
-    link: "https://www.discgolfscene.com/tournament/The_Hub_City_Halloween_Open_presented_by_Great_Courses_of_South_Carolina_2026",
-    desc: "Filming Mixed Dubs Skins + MPO Rounds 1-3.",
-    date: "October 30 - November 1, 2026",
-    location: "South Carolina",
-    imageLink:
-      "https://m.discgolfscene.com/logos/tournaments/43998/Hub_City_Halloween_Open_20221658251829.jpg",
-  },
+  // {
+  //   name: "Hub City Halloween Open",
+  //   link: "https://www.discgolfscene.com/tournament/The_Hub_City_Halloween_Open_presented_by_Great_Courses_of_South_Carolina_2026",
+  //   desc: "Filming Mixed Dubs Skins + MPO Rounds 1-3.",
+  //   date: "October 30 - November 1, 2026",
+  //   location: "South Carolina",
+  //   imageLink:
+  //     "https://m.discgolfscene.com/logos/tournaments/43998/Hub_City_Halloween_Open_20221658251829.jpg",
+  // },
   {
     name: "2027 Charlotte Roar - Presented by MVP Disc Sports and GMT, Powered by Infinite Discs",
     link: "https://www.discgolfscene.com/tournament/2026_Charlotte_Roar_Presented_by_MVP_Discs_and_GMT_Powered_by_Infinite_Discs_2027",
