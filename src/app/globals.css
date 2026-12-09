@@ -644,7 +644,7 @@ a {
   }
 
   .newsletter-field input::placeholder {
-    color: rgba(138,154,176,0.75);
+    color: var(--gray);
   }
 
   .newsletter-field input:focus {
@@ -1015,7 +1015,7 @@ a {
   box-shadow: 0 0 0 3px rgba(60, 184, 232, 0.1);
 }
 
-  .event-title:hover { color: var(--gold); }
+  .event-title-link:hover { color: var(--gold); }
 
   .event-excerpt {
     font-size: 0.85rem;
@@ -1346,7 +1346,7 @@ a {
 
   .contact-field input::placeholder,
   .contact-field textarea::placeholder {
-    color: rgba(138, 154, 176, 0.72);
+    color: var(--gray);
   }
 
   .contact-field input:focus,
@@ -2611,5 +2611,96 @@ a {
     .videos-actions .btn-secondary {
       width: 100%;
       justify-content: center;
+    }
+  }
+
+  /* ── ACCESSIBILITY ── */
+
+  /* Visually hidden, still read by screen readers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Skip link: hidden until focused with the keyboard */
+  .skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10000;
+    padding: 0.75rem 1.25rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  #main-content:focus {
+    outline: none;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
+  }
+
+  .social-strip :focus-visible {
+    outline-color: var(--black);
+  }
+
+  .newsletter-field input:focus-visible,
+  .contact-field input:focus-visible,
+  .contact-field textarea:focus-visible,
+  .product-select:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+  }
+
+  .contact-status:focus {
+    outline: none;
+  }
+
+  /* Headings that replaced divs keep their original look */
+  .service-name,
+  .event-title {
+    font-weight: 400;
+  }
+
+  .event-title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Respect the OS "reduce motion" setting */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
     }
   }

@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import Swal from 'sweetalert2'
 
@@ -16,6 +16,16 @@ export default function Contact() {
     message: ""
   })
   const [success, setSuccess] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const statusRef = useRef(null);
+
+  // The form is replaced by a result panel after submitting; move focus to it so
+  // keyboard and screen reader users land on the outcome instead of the page top.
+  useEffect(() => {
+    if (success !== 0) {
+      statusRef.current?.focus();
+    }
+  }, [success]);
 
   const handleChange = (e) => {
     setFormData({
@@ -26,7 +36,7 @@ export default function Contact() {
 
   const handleFormSubmit = (e) => {
     e.preventDefault();
-    if (formData.name === "" || formData.email === "" || formData.message === "") {
+    if (formData.name.trim() === "" || formData.email.trim() === "" || formData.message.trim() === "") {
       Swal.fire({
         title: "GMT Form Incomplete",
         text: "Please fill out all fields",
@@ -36,6 +46,7 @@ export default function Contact() {
       return
     }
 
+    setIsSubmitting(true);
     emailjs.send(
       serviceId,
       templateId,
@@ -47,6 +58,9 @@ export default function Contact() {
       })
       .catch(() => {
         setSuccess(2)
+      })
+      .finally(() => {
+        setIsSubmitting(false)
       });
   }
 
@@ -72,15 +86,29 @@ export default function Contact() {
         </div>
 
 {success === 0 ? (
-        <form className="contact-form" onSubmit={handleFormSubmit}>
+        <form className="contact-form" onSubmit={handleFormSubmit} aria-label="Contact GMT">
           <label className="contact-field">
             <span>Name</span>
-            <input type="text" name="name" placeholder="Your name" onChange={handleChange} />
+            <input
+              type="text"
+              name="name"
+              placeholder="Your name"
+              autoComplete="name"
+              required
+              onChange={handleChange}
+            />
           </label>
 
           <label className="contact-field">
             <span>Email</span>
-            <input type="email" name="email" placeholder="you@example.com" onChange={handleChange} />
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+              onChange={handleChange}
+            />
           </label>
 
           <label className="contact-field">
@@ -89,18 +117,24 @@ export default function Contact() {
               name="message"
               rows="6"
               placeholder="Tell us about your event, project, or question."
+              required
               onChange={handleChange}
             />
           </label>
 
-          <button type="submit" className="btn-primary contact-submit">
-            Send Message
+          <button type="submit" className="btn-primary contact-submit" disabled={isSubmitting}>
+            {isSubmitting ? "Sending..." : "Send Message"}
           </button>
         </form>
     ) : null }
 
     {success === 1 ? (
-        <div className="contact-status contact-status-success">
+        <div
+          ref={statusRef}
+          tabIndex={-1}
+          role="status"
+          className="contact-status contact-status-success"
+        >
             <div>
               <span className="contact-status-label">Message Sent</span>
               <h2 className="contact-status-title">Thank you. We&apos;ll be in touch shortly.</h2>
@@ -112,13 +146,18 @@ export default function Contact() {
     ) : null}
 
     {success === 2 ? (
-        <div className="contact-status contact-status-error">
+        <div
+          ref={statusRef}
+          tabIndex={-1}
+          role="alert"
+          className="contact-status contact-status-error"
+        >
             <div>
               <span className="contact-status-label">Something Broke</span>
               <h2 className="contact-status-title">There was an error submitting the form.</h2>
               <p className="contact-status-copy">
                 Please refresh the page and try again, or email us directly at
-                {" "}greatestmediateam@gmail.com.
+                {" "}<a href="mailto:greatestmediateam@gmail.com">greatestmediateam@gmail.com</a>.
               </p>
             </div>
           </div>

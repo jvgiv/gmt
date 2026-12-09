@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import CartButton from "@/app/components/ui/CartButton";
 
@@ -14,17 +14,34 @@ const navItems = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef(null);
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Let keyboard users close the mobile menu with Escape and return focus to the toggle.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   return (
-    <nav className={menuOpen ? "nav-open" : ""}>
-      <Link className="nav-logo" href="/" onClick={closeMenu}>
-        <span></span>
+    <nav className={menuOpen ? "nav-open" : ""} aria-label="Main">
+      <Link className="nav-logo" href="/" onClick={closeMenu} aria-label="GMT home">
+        <span aria-hidden="true"></span>
         GMT
       </Link>
 
       <button
+        ref={toggleRef}
         type="button"
         className={`nav-toggle ${menuOpen ? "is-open" : ""}`}
         aria-expanded={menuOpen}
@@ -32,9 +49,9 @@ export default function Header() {
         aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        <span></span>
-        <span></span>
-        <span></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </button>
 
       <div

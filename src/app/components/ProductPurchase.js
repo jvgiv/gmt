@@ -108,8 +108,8 @@ export default function ProductPurchase({ variants }) {
       </div>
 
       <div className="product-purchase-row">
-        <div className="product-control-group">
-          <span className="product-control-label">Quantity</span>
+        <div className="product-control-group" role="group" aria-labelledby="product-quantity-label">
+          <span id="product-quantity-label" className="product-control-label">Quantity</span>
           <div className="product-quantity-picker">
             <button
               type="button"
@@ -120,7 +120,9 @@ export default function ProductPurchase({ variants }) {
             >
               -
             </button>
-            <span className="product-quantity-value">{quantity}</span>
+            <span className="product-quantity-value" aria-live="polite" aria-atomic="true">
+              <span className="sr-only">Quantity: </span>{quantity}
+            </span>
             <button
               type="button"
               className="product-quantity-button"
@@ -155,6 +157,7 @@ export default function ProductPurchase({ variants }) {
       </button>
 
       <p
+        role="status"
         className={`product-cart-message ${
           status.type === 'success'
             ? 'is-success'

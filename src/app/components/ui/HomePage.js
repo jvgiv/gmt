@@ -4,8 +4,8 @@ import Link from 'next/link'
 export default function HomePage() {
   return (
     <div className="hero">
-        <div className="hero-bg"></div>
-        <div className="hero-arc"></div>
+        <div className="hero-bg" aria-hidden="true"></div>
+        <div className="hero-arc" aria-hidden="true"></div>
         <div className="hero-content">
             <p className="hero-eyebrow">Est. 2021 · Disc Golf Media</p>
             <h1 className="hero-title">
@@ -16,8 +16,8 @@ export default function HomePage() {
             <p className="hero-sub">Professional disc golf coverage, tournaments, and content. We bring the sport to life — on the course and on screen.</p>
             <div className="hero-actions">
             <Link href="/events" className="btn-primary">View Events</Link>
-            <Link href="https://www.youtube.com/channel/UCgaevlRQrAp78O-2eH6nHaw/join" target="_blank" className="btn-primary">Become a Member</Link>
-            <Link href="https://www.youtube.com/@GreatestMediaTeam" className="btn-secondary" target="_blank">Watch on YouTube</Link>
+            <Link href="https://www.youtube.com/channel/UCgaevlRQrAp78O-2eH6nHaw/join" target="_blank" rel="noopener noreferrer" className="btn-primary">Become a Member<span className="sr-only"> (opens in new tab)</span></Link>
+            <Link href="https://www.youtube.com/@GreatestMediaTeam" className="btn-secondary" target="_blank" rel="noopener noreferrer">Watch on YouTube<span className="sr-only"> (opens in new tab)</span></Link>
             </div>
         </div>
         <div className="hero-stats">

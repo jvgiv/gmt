@@ -83,7 +83,7 @@ export default async function Shop() {
               target="_blank"
               rel="noreferrer"
             >
-              Shop our Apparel
+              Shop our Apparel<span className="sr-only"> (opens in new tab)</span>
             </a>
             <Link
               href="/tickets"

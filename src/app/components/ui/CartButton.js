@@ -10,9 +10,14 @@ export default function CartButton({ className = '', onClick, mobile = false }) 
     .join(' ');
 
   return (
-    <Link href="/cart" className={classes} onClick={onClick}>
-      <span>Cart</span>
-      <span className="nav-cart-count">{cartCount}</span>
+    <Link
+      href="/cart"
+      className={classes}
+      onClick={onClick}
+      aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+    >
+      <span aria-hidden="true">Cart</span>
+      <span className="nav-cart-count" aria-hidden="true">{cartCount}</span>
     </Link>
   );
 }

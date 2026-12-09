@@ -34,21 +34,21 @@ export default function VideosGrid({ videos }) {
                 {thumbnail ? (
                   <Image
                     src={thumbnail}
-                    alt={snippet.title}
+                    alt=""
                     className="video-card-image"
                     fill
                     sizes="(max-width: 900px) 100vw, 33vw"
                   />
                 ) : (
-                  <div className="video-card-fallback">GMT Video</div>
+                  <div className="video-card-fallback" aria-hidden="true">GMT Video</div>
                 )}
-                <div className="video-card-overlay" />
+                <div className="video-card-overlay" aria-hidden="true" />
                 <div className="video-card-play">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </div>
-                <div className="video-card-tag">Watch on YouTube</div>
+                <div className="video-card-tag" aria-hidden="true">Watch on YouTube</div>
               </div>
 
               <div className="video-card-body">
@@ -60,7 +60,7 @@ export default function VideosGrid({ videos }) {
                   })}
                 </p>
                 <h2 className="video-card-title">{snippet.title}</h2>
-                <span className="shop-card-link">Play Video</span>
+                <span className="shop-card-link">Play Video<span className="sr-only"> (opens in new tab)</span></span>
               </div>
             </a>
           );

@@ -15,10 +15,13 @@ export default function CartPageClient() {
   const { cart, isLoading, refreshCart } = useCart();
   const [pendingLineId, setPendingLineId] = useState('');
   const [status, setStatus] = useState('');
+  // Screen-reader-only announcement for cart changes and errors.
+  const [announcement, setAnnouncement] = useState('');
 
-  async function updateLine(lineId, quantity) {
+  async function updateLine(lineId, quantity, itemName = 'item') {
     setPendingLineId(lineId);
     setStatus('');
+    setAnnouncement('');
 
     try {
       const response = await fetch('/api/cart/update', {
@@ -33,16 +36,20 @@ export default function CartPageClient() {
       }
 
       await refreshCart();
+      setAnnouncement(`${itemName} quantity updated to ${quantity}.`);
     } catch (error) {
-      setStatus(error.message || 'Unable to update this line item.');
+      const message = error.message || 'Unable to update this line item.';
+      setStatus(message);
+      setAnnouncement(message);
     } finally {
       setPendingLineId('');
     }
   }
 
-  async function removeLine(lineId) {
+  async function removeLine(lineId, itemName = 'Item') {
     setPendingLineId(lineId);
     setStatus('');
+    setAnnouncement('');
 
     try {
       const response = await fetch('/api/cart/remove', {
@@ -57,17 +64,28 @@ export default function CartPageClient() {
       }
 
       await refreshCart();
+      setAnnouncement(`${itemName} removed from cart.`);
     } catch (error) {
-      setStatus(error.message || 'Unable to remove this item.');
+      const message = error.message || 'Unable to remove this item.';
+      setStatus(message);
+      setAnnouncement(message);
     } finally {
       setPendingLineId('');
     }
   }
 
-  if (isLoading) {
+  const liveRegion = (
+    <p className="sr-only" role="status" aria-live="polite">
+      {announcement}
+    </p>
+  );
+
+  // Only show the loading state on first load; refreshes after an edit keep the
+  // list mounted so keyboard focus stays on the control that was used.
+  if (isLoading && !cart) {
     return (
       <div className="cart-panel">
-        <p className="cart-helper">Loading your cart...</p>
+        <p className="cart-helper" role="status">Loading your cart...</p>
       </div>
     );
   }
@@ -75,6 +93,7 @@ export default function CartPageClient() {
   if (!cart || !cart.lines.length) {
     return (
       <div className="cart-empty-state">
+        {liveRegion}
         <span className="shop-empty-label">Cart Empty</span>
         <h2 className="shop-empty-title">Your merch lineup is still open.</h2>
         <p className="shop-empty-copy">
@@ -90,30 +109,37 @@ export default function CartPageClient() {
   return (
     <div className="cart-grid">
       <div className="cart-panel">
+        {liveRegion}
         <div className="cart-list">
           {cart.lines.map((line) => {
             const merchandise = line.merchandise;
             const linePrice = merchandise?.price;
             const lineCost = line.cost;
             const isPending = pendingLineId === line.id;
+            const itemName = !merchandise?.product?.title
+              ? merchandise?.title || 'item'
+              : merchandise.title === 'Default Title'
+                ? merchandise.product.title
+                : `${merchandise.product.title} - ${merchandise.title}`;
 
             return (
               <article key={line.id} className="cart-line">
                 <div className="cart-line-media">
                   {merchandise?.image?.url ? (
+                    // Decorative: the product name is the link right beside it
                     <img
                       src={merchandise.image.url}
-                      alt={merchandise.image.altText || merchandise.product?.title || 'Cart item'}
+                      alt=""
                       className="cart-line-image"
                     />
                   ) : (
-                    <div className="cart-line-image cart-line-image-fallback">GMT</div>
+                    <div className="cart-line-image cart-line-image-fallback" aria-hidden="true">GMT</div>
                   )}
                 </div>
 
                 <div className="cart-line-content">
                   <div className="cart-line-copy">
-                    <p className="cart-line-kicker">{merchandise?.product?.title}</p>
+                    <p className="cart-line-kicker" aria-hidden="true">{merchandise?.product?.title}</p>
                     {merchandise?.product?.handle ? (
                       <Link
                         href={`/products/${merchandise.product.handle}`}
@@ -136,23 +162,29 @@ export default function CartPageClient() {
                   </div>
 
                   <div className="cart-line-actions">
-                    <div className="product-quantity-picker">
+                    <div
+                      className="product-quantity-picker"
+                      role="group"
+                      aria-label={`Quantity for ${itemName}`}
+                    >
                       <button
                         type="button"
                         className="product-quantity-button"
-                        onClick={() => updateLine(line.id, Math.max(1, line.quantity - 1))}
+                        onClick={() => updateLine(line.id, Math.max(1, line.quantity - 1), itemName)}
                         disabled={line.quantity <= 1 || isPending}
-                        aria-label="Decrease quantity"
+                        aria-label={`Decrease quantity of ${itemName}`}
                       >
                         -
                       </button>
-                      <span className="product-quantity-value">{line.quantity}</span>
+                      <span className="product-quantity-value">
+                        <span className="sr-only">Quantity: </span>{line.quantity}
+                      </span>
                       <button
                         type="button"
                         className="product-quantity-button"
-                        onClick={() => updateLine(line.id, line.quantity + 1)}
+                        onClick={() => updateLine(line.id, line.quantity + 1, itemName)}
                         disabled={isPending}
-                        aria-label="Increase quantity"
+                        aria-label={`Increase quantity of ${itemName}`}
                       >
                         +
                       </button>
@@ -161,8 +193,9 @@ export default function CartPageClient() {
                     <button
                       type="button"
                       className="cart-remove-button"
-                      onClick={() => removeLine(line.id)}
+                      onClick={() => removeLine(line.id, itemName)}
                       disabled={isPending}
+                      aria-label={`Remove ${itemName} from cart`}
                     >
                       Remove
                     </button>
@@ -214,7 +247,7 @@ export default function CartPageClient() {
           target="_blank"
           rel="noreferrer"
         >
-          Checkout
+          Checkout<span className="sr-only"> (opens in new tab)</span>
         </a>
         <Link href="/shop" className="shop-card-link cart-continue-link">
           Continue Shopping

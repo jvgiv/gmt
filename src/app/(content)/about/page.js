@@ -57,9 +57,9 @@ const teamMembers = [
 
 export default function About() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
-        <div className={styles.heroGlow} />
+        <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroGrid}>
           <div className={`${styles.heroCopy} reveal visible`}>
             <p className="section-label">About GMT</p>
@@ -79,8 +79,9 @@ export default function About() {
                 href="https://www.youtube.com/@GreatestMediaTeam"
                 className="btn-secondary"
                 target="_blank"
+                rel="noopener noreferrer"
               >
-                Follow the Channel
+                Follow the Channel<span className="sr-only"> (opens in new tab)</span>
               </Link>
             </div>
           </div>
@@ -144,7 +145,7 @@ export default function About() {
                   height={827}
                   className={styles.image}
                 />
-                <div className={styles.imageOverlay} />
+                <div className={styles.imageOverlay} aria-hidden="true" />
                 <div className={styles.badge}>{member.accent}</div>
               </div>
 
@@ -161,9 +162,10 @@ export default function About() {
                   <Link
                     href={member.ctaHref}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className={styles.inlineLink}
                   >
-                    {member.ctaLabel}
+                    {member.ctaLabel}<span className="sr-only"> (opens in new tab)</span>
                   </Link>
                 ) : null}
               </div>
@@ -171,6 +173,6 @@ export default function About() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

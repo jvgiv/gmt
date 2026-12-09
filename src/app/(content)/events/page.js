@@ -8,7 +8,7 @@ const [featuredEvent, ...otherEvents] = events;
 
 export default function Events() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={`${styles.heroCopy} reveal visible`}>
@@ -27,12 +27,12 @@ export default function Events() {
             <div className={styles.featuredImageWrap}>
               <Image
                 src={featuredEvent.imageLink}
-                alt={featuredEvent.name}
+                alt=""
                 className={styles.featuredImage}
                 fill
                 sizes="(max-width: 900px) 100vw, 55vw"
               />
-              <div className={styles.imageOverlay} />
+              <div className={styles.imageOverlay} aria-hidden="true" />
               <div className={styles.eventTag}>Featured Event</div>
             </div>
             <div className={styles.featuredBody}>
@@ -46,7 +46,7 @@ export default function Events() {
                 rel="noreferrer"
                 className={styles.eventLink}
               >
-                Event Details
+                Event Details<span className="sr-only"> for {featuredEvent.name} (opens in new tab)</span>
               </a>
             </div>
           </article>
@@ -72,7 +72,7 @@ export default function Events() {
                 {event.imageLink ? (
                   <Image
                     src={event.imageLink}
-                    alt={event.name}
+                    alt=""
                     className={styles.cardImage}
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
@@ -80,13 +80,13 @@ export default function Events() {
                 ) : (
                   <Image
                     src="/sched.png"
-                    alt="Placeholder Image"
+                    alt=""
                     className={styles.cardImage}
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
                   />
                 )}
-                <div className={styles.imageOverlay} />
+                <div className={styles.imageOverlay} aria-hidden="true" />
               </div>
 
               <div className={styles.cardBody}>
@@ -103,7 +103,7 @@ export default function Events() {
                     rel="noreferrer"
                     className={styles.eventLink}
                   >
-                    Learn More
+                    Learn More<span className="sr-only"> about {event.name} (opens in new tab)</span>
                   </a>
                 )}
               </div>
@@ -111,6 +111,6 @@ export default function Events() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

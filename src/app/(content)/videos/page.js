@@ -38,7 +38,7 @@ export default async function Videos() {
               target="_blank"
               rel="noreferrer"
             >
-              Visit the Channel
+              Visit the Channel<span className="sr-only"> (opens in new tab)</span>
             </a>
             <a
               href="https://www.youtube.com/@GreatestMediaTeam/videos"
@@ -46,7 +46,7 @@ export default async function Videos() {
               target="_blank"
               rel="noreferrer"
             >
-              Watch All Videos
+              Watch All Videos<span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
         </div>

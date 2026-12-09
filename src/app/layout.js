@@ -31,9 +31,12 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${bebas.variable} ${barlow.variable}`}>
       <body className={`${bebas.variable} ${barlow.variable}`}>
         <CartProvider>
+          <a href="#main-content" className="skip-link">Skip to main content</a>
           <ScrollEffects />
           <Header />
-          {children}
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
           <Socials />
           <Footer />
         </CartProvider>
