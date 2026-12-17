@@ -2,6 +2,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { shopifyFetch } from '@/app/lib/shopify';
 
+export const metadata = {
+  title: 'Tickets',
+};
+
 const EVENT_TICKET_CATEGORIES = ['Event Ticket', 'Event Tickets'];
 const TICKET_PRODUCT_TYPE = 'Ticket';
 
@@ -117,9 +121,10 @@ export default async function Tickets() {
                 >
                   <div className="shop-card-media">
                     {image ? (
+                      // Decorative here: the ticket name is already read from the card's heading
                       <Image
                         src={image.url}
-                        alt={image.altText || product.title}
+                        alt=""
                         className="shop-card-image"
                         fill
                         sizes="(max-width: 900px) 100vw, 33vw"

@@ -12,7 +12,7 @@ export default function AboutBand() {
         </div>
           <div className="about-visual reveal">
           <div className="about-visual-frame">
-            <Image src="/field.jpg" alt="GMT Event" fill sizes="(max-width: 768px) 100vw, 50vw" />
+            <Image src="/field.jpg" alt="A disc golf basket with a yellow flag on hole 18, looking back up a long, tree-lined fairway" fill sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
           <div className="about-visual-tag">GMT Events</div>
           <div className="about-border-accent"></div>

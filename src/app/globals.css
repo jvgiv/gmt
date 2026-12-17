@@ -161,6 +161,7 @@ a {
   }
 
   .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .nav-links a[aria-current="page"] { opacity: 1; color: var(--gold); }
 
   .nav-actions {
     display: flex;

@@ -2,12 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import CartButton from "@/app/components/ui/CartButton";
 
 const navItems = [
   { href: "/events", label: "Events" },
   { href: "/videos", label: "Videos" },
-  { href: "/tickets", label: "Tickets" },
+  // { href: "/tickets", label: "Tickets" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -15,6 +16,11 @@ const navItems = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef(null);
+  const pathname = usePathname();
+
+  // Tells screen readers which menu link is the page the visitor is on.
+  const currentProps = (href) =>
+    pathname === href || pathname.startsWith(`${href}/`) ? { "aria-current": "page" } : {};
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -61,32 +67,34 @@ export default function Header() {
         <ul className="nav-links">
           {navItems.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} onClick={closeMenu}>
+              <Link href={item.href} onClick={closeMenu} {...currentProps(item.href)}>
                 {item.label}
               </Link>
             </li>
           ))}
         </ul>
-        <Link
+        {/* <Link
           href="/shop"
           className="nav-cta nav-cta-mobile"
           onClick={closeMenu}
+          {...currentProps("/shop")}
         >
           Shop Merch
         </Link>
-        <CartButton className="nav-cart-button nav-cart-button-mobile" onClick={closeMenu} mobile />
+        <CartButton className="nav-cart-button nav-cart-button-mobile" onClick={closeMenu} mobile /> */}
       </div>
 
-      <div className="nav-actions">
+      {/* <div className="nav-actions">
         <CartButton className="nav-cart-button nav-cart-button-desktop" onClick={closeMenu} />
         <Link
           href="/shop"
           className="nav-cta nav-cta-desktop"
           onClick={closeMenu}
+          {...currentProps("/shop")}
         >
-          Shop Discs
+          Shop Merch
         </Link>
-      </div>
+      </div> */}
     </nav>
   );
 }

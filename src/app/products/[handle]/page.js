@@ -1,9 +1,11 @@
+import { cache } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { shopifyFetch } from '@/app/lib/shopify';
 import ProductPurchase from '@/app/components/ProductPurchase';
 
-async function getProduct(handle) {
+// Wrapped in cache() so the page and its title share one Shopify request.
+const getProduct = cache(async function getProduct(handle) {
   const query = `
     query getProduct($handle: String!) {
       product(handle: $handle) {
@@ -51,6 +53,12 @@ async function getProduct(handle) {
 
   const result = await shopifyFetch({ query, variables: { handle } });
   return result?.product ?? null;
+});
+
+export async function generateMetadata({ params }) {
+  const { handle } = await params;
+  const product = await getProduct(handle);
+  return { title: product?.title ?? 'Product Not Found' };
 }
 
 function formatCurrency(amount, currencyCode) {
@@ -71,7 +79,7 @@ export default async function ProductPage({ params }) {
         <div className="shop-shell">
           <div className="shop-empty">
             <span className="shop-empty-label">Product Not Found</span>
-            <h2 className="shop-empty-title">This item is not available right now.</h2>
+            <h1 className="shop-empty-title">This item is not available right now.</h1>
             <p className="shop-empty-copy">
               It may have been removed or is not published yet. Check back soon!
             </p>
@@ -100,7 +108,7 @@ export default async function ProductPage({ params }) {
   return (
     <section className="shop-page">
       <div className="shop-shell">
-        <div className="product-backdrop" />
+        <div className="product-backdrop" aria-hidden="true" />
 
         <div className="product-breadcrumb reveal">
           <Link href="/shop" className="shop-card-link">
