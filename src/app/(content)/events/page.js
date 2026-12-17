@@ -2,7 +2,9 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import events from "@/data/events.js";
 
-
+export const metadata = {
+  title: "Events",
+};
 
 const [featuredEvent, ...otherEvents] = events;
 

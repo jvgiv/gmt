@@ -1,0 +1,178 @@
+.screen {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 9rem 4rem 6rem 9rem;
+}
+
+/* Same course photo and fade as the home page hero */
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(30,34,41,0.97) 0%, rgba(30,34,41,0.8) 45%, rgba(30,34,41,0.55) 100%),
+    linear-gradient(to top, rgba(30,34,41,1) 0%, rgba(30,34,41,0.2) 50%),
+    url('/nt.webp') center/cover no-repeat;
+}
+
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(60,184,232,0.08) 0%, transparent 60%);
+}
+
+/* Giant outlined error code behind the content */
+.code {
+  position: absolute;
+  right: -1rem;
+  bottom: -3rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(14rem, 32vw, 30rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(60,184,232,0.22);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Disc flight path ring, like the home hero */
+.arc {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(60,184,232,0.18);
+  border-radius: 50%;
+  animation: spin 24s linear infinite;
+}
+
+.arc::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--gold);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeUp 0.7s 0.1s both;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 40px rgba(60,184,232,0.25), 0 4px 20px rgba(0,0,0,0.5);
+  animation: fadeUp 0.7s 0.25s both;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.title :global(.outline) {
+  -webkit-text-stroke: 1.5px var(--white);
+  color: transparent;
+}
+
+.title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.message {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(240,237,230,0.75);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.7s 0.4s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  animation: fadeUp 0.7s 0.55s both;
+}
+
+/* Lets a <button> (e.g. "Try Again") wear the site's .btn-primary style */
+.actions button {
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .screen {
+    align-items: flex-start;
+    padding: 8rem 1.5rem 10rem;
+  }
+
+  .arc {
+    display: none;
+  }
+
+  .code {
+    right: -0.5rem;
+    bottom: -1.5rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .actions > * {
+    justify-content: center;
+    text-align: center;
+  }
+}

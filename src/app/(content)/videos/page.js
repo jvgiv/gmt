@@ -3,7 +3,7 @@ import { getChannelVideos } from '@/app/lib/youtube';
 import VideosGrid from '@/app/components/videos/VideosGrid';
 
 export const metadata = {
-  title: 'GMT: Coverage + Videos',
+  title: 'Videos',
 };
 
 export const revalidate = 43200;

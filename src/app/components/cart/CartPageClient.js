@@ -203,6 +203,7 @@ export default function CartPageClient() {
                 </div>
 
                 <div className="cart-line-total">
+                  {lineCost ? <span className="sr-only">Line total: </span> : null}
                   {lineCost ? formatCurrency(lineCost.amount, lineCost.currencyCode) : ''}
                 </div>
               </article>

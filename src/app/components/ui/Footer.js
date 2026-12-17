@@ -22,8 +22,9 @@ export default function Footer() {
         </Link>
       </div>
     </div>
-    <div>
-      <h2 className="footer-col-title">Navigate</h2>
+    {/* role="navigation" rather than <nav>: the site CSS styles every <nav> as the header */}
+    <div role="navigation" aria-labelledby="footer-nav-title">
+      <h2 id="footer-nav-title" className="footer-col-title">Navigate</h2>
       <ul className="footer-links">
         <li><Link href="/events">Events</Link></li>
         <li><Link href="/videos">Videos</Link></li>

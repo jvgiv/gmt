@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 const INITIAL_VISIBLE_COUNT = 9;
@@ -8,13 +8,35 @@ const LOAD_MORE_COUNT = 9;
 
 export default function VideosGrid({ videos }) {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
+  const [announcement, setAnnouncement] = useState('');
+  // Index of the first newly loaded video, to move keyboard focus to it.
+  const focusIndexRef = useRef(null);
+  const cardRefs = useRef([]);
   const visibleVideos = videos.slice(0, visibleCount);
   const hasMore = visibleCount < videos.length;
+
+  function loadMore() {
+    const nextCount = Math.min(visibleCount + LOAD_MORE_COUNT, videos.length);
+    const added = nextCount - visibleCount;
+    focusIndexRef.current = visibleCount;
+    setVisibleCount(nextCount);
+    setAnnouncement(
+      `${added} more video${added === 1 ? '' : 's'} loaded. Showing ${nextCount} of ${videos.length}.`
+    );
+  }
+
+  // After "Load More", put focus on the first new video so keyboard and screen
+  // reader users continue from there instead of staying on a button that may vanish.
+  useEffect(() => {
+    if (focusIndexRef.current === null) return;
+    cardRefs.current[focusIndexRef.current]?.focus();
+    focusIndexRef.current = null;
+  }, [visibleCount]);
 
   return (
     <>
       <div className="videos-grid">
-        {visibleVideos.map((item) => {
+        {visibleVideos.map((item, index) => {
           const { snippet } = item;
           const videoId = snippet.resourceId.videoId;
           const thumbnail =
@@ -25,6 +47,9 @@ export default function VideosGrid({ videos }) {
           return (
             <a
               key={videoId}
+              ref={(el) => {
+                cardRefs.current[index] = el;
+              }}
               href={`https://www.youtube.com/watch?v=${videoId}`}
               target="_blank"
               rel="noreferrer"
@@ -72,12 +97,16 @@ export default function VideosGrid({ videos }) {
           <button
             type="button"
             className="btn-secondary videos-load-more-button"
-            onClick={() => setVisibleCount((current) => current + LOAD_MORE_COUNT)}
+            onClick={loadMore}
           >
             Load More
           </button>
         </div>
       ) : null}
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
     </>
   );
 }
